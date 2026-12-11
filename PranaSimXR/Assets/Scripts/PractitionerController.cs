@@ -8,7 +8,7 @@ public class PractitionerController : MonoBehaviour
     [SerializeField] private float mouseSensitivity = 1.15f;
     [SerializeField] private float minPitch = -80f;
     [SerializeField] private float maxPitch = 80f;
-    [SerializeField] private bool lockCursorOnStart = false;
+    [SerializeField] private bool lockCursorOnStart = true;
 
     [Header("Movement Settings")]
     [SerializeField] private float walkSpeed = 2.2f;
@@ -23,17 +23,20 @@ public class PractitionerController : MonoBehaviour
     private float _verticalVelocity;
     private float _pitch; // up down movement
 
+    /// <summary>
+    /// Setup character controller. 
+    /// </summary>
     void Start()
     {
         cc = GetComponent<CharacterController>();
         cc.radius = capsuleRadius;
-        cc.stepOffset = stepOffset;
+        cc.stepOffset = stepOffset; // y-axis offset for small obstacles
         cc.skinWidth = capsuleRadius * 0.1f; // Set skin width to 10% of the capsule radius
 
         if (_cameraMain == null && Camera.main != null)
             _cameraMain = Camera.main.transform;
 
-        if (_cameraMain != null)
+        if (_cameraMain != null) // Initialize pitch based on camera's current rotation
         {
             float startX = _cameraMain.localEulerAngles.x;
             if (startX > 180f) startX -= 360f; // Convert to range [-180, 180]
@@ -46,7 +49,7 @@ public class PractitionerController : MonoBehaviour
 
     void Update()
     {
-        HandleCursorLocked();
+        //HandleCursorLocked();
         HandleMove();
         HandleLook();
     }
@@ -85,6 +88,12 @@ public class PractitionerController : MonoBehaviour
         cc.Move(velocity * Time.deltaTime);
     }
 
+    /// <summary>
+    /// This method processes the x and y mouse input to rotate the player and camera.
+    /// Camera should be a child of the player.
+    /// We rotate (0,1,0) with the mouse x input and rotate the camera with the mouse y input subtracted by the pitch value. 
+    /// The pitch value is clamped to prevent the camera from rotating too far up or down.
+    /// </summary>
     private void HandleLook()
     {
         if (Cursor.lockState != CursorLockMode.Locked)

@@ -247,10 +247,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _cameraMain: {fileID: 0}
-  mouseSensitivity: 2
+  mouseSensitivity: 1.15
   minPitch: -80
   maxPitch: 80
-  lockCursorOnStart: 0
+  lockCursorOnStart: 1
   walkSpeed: 2.2
   sprintMultiplier: 1.5
   gravity: -9.81
